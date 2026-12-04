@@ -83,6 +83,17 @@ static void OnWorldLoaded(int reached_idx, void* ud) {
             m2_logf("m2_render_display_mode_sites: %s", m2_render_last_error());
         }
     }
+    {
+        m2_group_filter_sites g;
+        unsigned char object[0x100];
+        g.size = sizeof g;
+        if (m2_physics_group_filter_sites(&g)) {
+            m2_logf("group-filter constructor %p (%s), constructed %p", g.ctor,
+                    g.interpreted ? "interpreted" : "native", m2_physics_group_filter_construct(object));
+        } else {
+            m2_logf("m2_physics_group_filter_sites: %s", m2_physics_last_error());
+        }
+    }
 }
 
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID reserved) {
